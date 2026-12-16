@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Memory Match</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <h1>Memory <span>Match</span></h1>
+      <p class="tagline">Flip two cards. Find every pair. Beat your best.</p>
+    </header>
+
+    <section class="controls" aria-label="Game controls">
+      <label for="size">Board
+        <select id="size">
+          <option value="4">4 × 4 · Easy</option>
+          <option value="6">6 × 6 · Hard</option>
+        </select>
+      </label>
+      <button id="restart" type="button">New game</button>
+    </section>
+
+    <section class="stats" aria-live="polite">
+      <div><span class="label">Moves</span><span id="moves">0</span></div>
+      <div><span class="label">Time</span><span id="time">0:00</span></div>
+      <div><span class="label">Pairs</span><span id="pairs">0/8</span></div>
+      <div><span class="label">Best</span><span id="best">–</span></div>
+    </section>
+
+    <section id="board" class="board" aria-label="Card board"></section>
+
+    <div id="win" class="win hidden" role="dialog" aria-modal="true" aria-labelledby="win-title">
+      <div class="win-card">
+        <h2 id="win-title">You did it!</h2>
+        <p id="win-text"></p>
+        <button id="again" type="button">Play again</button>
+      </div>
+    </div>
+
+    <footer class="foot">Keyboard: Tab to a card, Enter or Space to flip.</footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
